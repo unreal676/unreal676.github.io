@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="UNREAL — Streetwear para quienes no siguen lo establecido. Nothing is real.">
+  <title>UNREAL — Nothing is real</title>
+  <style>
+    :root {
+      --black: #111111;
+      --dark: #1b1b1b;
+      --white: #f2f0eb;
+      --grey: #a7a7a2;
+      --blue: #4778ff;
+      --yellow: #f4d54d;
+      --line: rgba(242,240,235,.18);
+      --font: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { background: var(--black); color: var(--white); font-family: var(--font); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .announcement {
+      padding: 10px 16px; text-align: center; background: var(--yellow);
+      color: #111; font-size: 10px; font-weight: 900; letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    header {
+      height: 76px; padding: 0 7%; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20; background: rgba(17,17,17,.96);
+      backdrop-filter: blur(12px);
+    }
+    .logo { font-size: 29px; font-weight: 950; letter-spacing: -.09em; }
+    .logo span { color: var(--blue); }
+    nav { display: flex; align-items: center; gap: 34px; }
+    nav a { font-size: 11px; text-transform: uppercase; letter-spacing: .13em; color: #d7d7d2; transition: color .2s; }
+    nav a:hover { color: var(--yellow); }
+    .nav-cta { border: 1px solid var(--white); padding: 11px 16px; }
+    .menu-btn { display: none; background: none; color: var(--white); border: 0; font-size: 26px; cursor: pointer; }
+    .hero {
+      min-height: 680px; padding: 100px 7% 85px; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      background: radial-gradient(circle at 78% 45%, rgba(71,120,255,.18), transparent 32%), var(--black);
+    }
+    .hero:after {
+      content: "U"; position: absolute; right: 8%; top: 50%; transform: translateY(-53%);
+      font-size: clamp(300px, 48vw, 680px); line-height: .8; font-weight: 950;
+      letter-spacing: -.13em; color: rgba(255,255,255,.035); pointer-events: none;
+    }
+    .hero-content { max-width: 720px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: .25em; text-transform: uppercase; margin-bottom: 25px; }
+    h1 { font-size: clamp(68px, 11vw, 148px); line-height: .78; letter-spacing: -.095em; font-weight: 950; }
+    h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--white); }
+    .hero-copy { margin-top: 35px; max-width: 390px; color: var(--grey); line-height: 1.8; font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 15px 22px; font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; transition: .2s; border: 1px solid var(--white); cursor: pointer; }
+    .btn-primary { background: var(--white); color: #111; }
+    .btn-primary:hover { background: var(--yellow); border-color: var(--yellow); transform: translateY(-3px); }
+    .btn-ghost:hover { background: var(--white); color: #111; }
+    .hero-stamp {
+      position: absolute; z-index: 2; right: 14%; bottom: 14%; width: 112px; height: 112px;
+      border: 1px solid var(--blue); border-radius: 50%; display: grid; place-items: center;
+      color: var(--yellow); font-size: 34px; transform: rotate(-15deg);
+    }
+    .ticker { overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 17px 0; color: var(--grey); }
+    .ticker-track { display: inline-block; animation: ticker 24s linear infinite; font-size: 11px; font-weight: 900; letter-spacing: .22em; }
+    .ticker b { color: var(--yellow); margin: 0 28px; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    section { padding: 105px 7%; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 45px; }
+    .section-label { color: var(--blue); font-size: 10px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 14px; }
+    h2 { font-size: clamp(42px, 6vw, 76px); line-height: .9; letter-spacing: -.075em; }
+    .section-note { color: var(--grey); max-width: 270px; font-size: 13px; line-height: 1.7; }
+    .products { background: #e9e7e1; color: #111; }
+    .products .section-note { color: #65655f; }
+    .products .section-label { color: #315fe5; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .product-card { min-width: 0; }
+    .product-art {
+      aspect-ratio: 1 / 1.08; background: #d5d3ce; position: relative; overflow: hidden;
+      display: grid; place-items: center;
+    }
+    .product-art.dark { background: #c9c8c3; }
+    .product-art:before { content: ""; position: absolute; width: 74%; height: 74%; border: 1px solid rgba(0,0,0,.1); border-radius: 50%; }
+    .hoodie {
+      position: relative; width: 48%; height: 54%; background: #777a80; border-radius: 28% 28% 9% 9%;
+      clip-path: polygon(25% 0, 40% 0, 50% 10%, 60% 0, 75% 0, 100% 20%, 87% 45%, 80% 39%, 83% 100%, 17% 100%, 20% 39%, 13% 45%, 0 20%);
+      filter: drop-shadow(0 18px 15px rgba(0,0,0,.18));
+    }
+    .hoodie:before { content: ""; position: absolute; left: 36%; top: 2%; width: 28%; height: 25%; border: 7px solid #5e6066; border-radius: 50%; }
+    .hoodie:after { content: "✦"; position: absolute; top: 48%; left: 44%; color: var(--yellow); font-size: 25px; }
+    .pants {
+      position: relative; width: 43%; height: 65%; background: #292a2d;
+      clip-path: polygon(10% 0, 90% 0, 83% 100%, 55% 100%, 50% 38%, 45% 100%, 17% 100%);
+      filter: drop-shadow(0 18px 15px rgba(0,0,0,.18));
+    }
+    .pants:before { content: ""; position: absolute; top: 0; left: 8%; width: 84%; height: 8%; background: #45464a; }
+    .product-tag { position: absolute; top: 18px; left: 18px; background: var(--yellow); color: #111; padding: 8px 10px; font-size: 9px; font-weight: 900; letter-spacing: .12em; }
+    .product-info { display: flex; justify-content: space-between; gap: 12px; padding: 18px 0 8px; }
+    .product-info h3 { font-size: 17px; letter-spacing: -.04em; }
+    .product-info span { font-size: 12px; font-weight: 800; }
+    .product-desc { color: #666; font-size: 12px; margin-top: 5px; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; }
+    .about-mark { min-height: 380px; background: var(--dark); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .about-mark strong { font-size: clamp(100px, 19vw, 230px); letter-spacing: -.14em; color: var(--blue); line-height: 1; }
+    .about-mark span { position: absolute; bottom: 28px; right: 28px; color: var(--yellow); font-size: 10px; letter-spacing: .2em; }
+    .about-text p { color: var(--grey); font-size: 14px; line-height: 1.9; margin-top: 22px; max-width: 470px; }
+    .about-text .btn { margin-top: 28px; }
+    .contact { background: var(--blue); color: white; text-align: center; }
+    .contact .section-label { color: var(--yellow); }
+    .contact h2 { max-width: 800px; margin: 0 auto; }
+    .contact p { max-width: 440px; margin: 22px auto 30px; color: rgba(255,255,255,.85); font-size: 14px; line-height: 1.7; }
+    .contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .contact .btn { border-color: white; }
+    .contact .btn-primary { background: white; color: #111; }
+    footer { padding: 25px 7%; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--grey); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    footer strong { color: var(--white); font-size: 18px; letter-spacing: -.08em; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 700px) {
+      header { height: 68px; padding: 0 6%; }
+      .menu-btn { display: block; }
+      nav { display: none; position: absolute; top: 68px; left: 0; width: 100%; padding: 25px 6%; background: var(--black); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 23px; }
+      nav.open { display: flex; }
+      .hero { min-height: 620px; padding: 85px 6%; }
+      .hero-stamp { width: 75px; height: 75px; right: 8%; bottom: 8%; font-size: 25px; }
+      section { padding: 78px 6%; }
+      .section-top { display: block; }
+      .section-note { margin-top: 18px; }
+      .product-grid { gap: 14px; }
+      .product-info { display: block; }
+      .product-info span { display: inline-block; margin-top: 8px; }
+      .about { grid-template-columns: 1fr; gap: 35px; }
+      .about-mark { min-height: 270px; }
+      footer { padding: 24px 6%; flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 420px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-info { display: flex; }
+      .product-info span { margin-top: 0; }
+      h1 { font-size: 65px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">UNREAL — NOTHING IS REAL</div>
+
+  <header>
+    <a class="logo" href="#inicio" aria-label="UNREAL, inicio">UN<span>R</span>EAL.</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="navMenu">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#marca">La marca</a>
+      <a class="nav-cta" href="#contacto">Contacto ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="eyebrow">Independent streetwear · Est. 2026</div>
+        <h1>NOTHING<br><span class="outline">IS REAL.</span></h1>
+        <p class="hero-copy">No seguimos lo establecido. UNREAL nace para quienes convierten su forma de ser en su propia identidad. Ropa con actitud, hecha para destacar sin tener que encajar.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#productos">Descubre la colección ↘</a>
+          <a class="btn btn-ghost" href="#marca">Conoce UNREAL</a>
+        </div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">✳</div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">UNREAL <b>✳</b> NOTHING IS REAL <b>✳</b> BE DIFFERENT <b>✳</b> UNREAL <b>✳</b> NOTHING IS REAL <b>✳</b> BE DIFFERENT <b>✳</b> UNREAL <b>✳</b> NOTHING IS REAL <b>✳</b> BE DIFFERENT <b>✳</b></div>
+    </div>
+
+    <section class="products" id="productos">
+      <div class="section-top reveal">
+        <div>
+          <div class="section-label">01 / La colección</div>
+          <h2>PIECES THAT<br>MAKE YOU.</h2>
+        </div>
+        <p class="section-note">Prendas cómodas, siluetas oversize y detalles que hablan por sí solos. Esta es la primera selección de UNREAL.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card reveal">
+          <div class="product-art">
+            <span class="product-tag">UNREAL ESSENTIAL</span>
+            <div class="hoodie" aria-label="Ilustración de una sudadera gris"></div>
+          </div>
+          <div class="product-info">
+            <div><h3>Nothing Hoodie</h3><p class="product-desc">Sudadera oversize · Grey</p></div>
+            <span>COMING SOON</span>
+          </div>
+        </article>
+
+        <article class="product-card reveal">
+          <div class="product-art dark">
+            <span class="product-tag">DAILY UNIFORM</span>
+            <div class="pants" aria-label="Ilustración de unos pantalones negros"></div>
+          </div>
+          <div class="product-info">
+            <div><h3>Unreal Baggy Pants</h3><p class="product-desc">Fit amplio · Black</p></div>
+            <span>COMING SOON</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="marca">
+      <div class="about-mark reveal">
+        <strong>U.</strong>
+        <span>NOTHING IS REAL — 001</span>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">02 / Nuestra identidad</div>
+        <h2>NOT MADE<br>TO FIT IN.</h2>
+        <p>UNREAL es más que una marca de ropa: es una manera de expresarse. Nos inspiramos en el streetwear, en las prendas oversize y en la libertad de crear un estilo propio.</p>
+        <p>Creemos que no hace falta seguir las normas para tener identidad. Viste como eres. Sé diferente. Sé UNREAL.</p>
+        <a class="btn btn-ghost" href="#contacto">Forma parte ↗</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="section-label">03 / Hablemos</div>
+      <h2>LET'S MAKE<br>SOMETHING UNREAL.</h2>
+      <p>¿Tienes alguna duda sobre las prendas o quieres estar al día de las novedades? Escríbenos o síguenos en redes.</p>
+      <div class="contact-actions">
+        <!-- Sustituye el número de ejemplo por el WhatsApp real de la marca -->
+        <a class="btn btn-primary" href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener">WhatsApp ↗</a>
+        <!-- Sustituye "tuusuario" por el nombre real de Instagram de UNREAL -->
+        <a class="btn btn-ghost" href="https://www.instagram.com/tuusuario/" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>UNREAL.</strong>
+    <span>NOTHING IS REAL · © <span id="year"></span> UNREAL</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </footer>
+
+  <script>
+    // Menú adaptable para móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+
+    // Cerrar el menú al seleccionar una sección
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Animaciones suaves al aparecer los elementos
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
